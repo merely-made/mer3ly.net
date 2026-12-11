@@ -10,6 +10,8 @@ fallback.
 import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -30,8 +32,12 @@ for app in apps:
         continue
     pkg = out / app["slug"] / "pkg"
     pkg.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        ["gh", "release", "download", app["release"], "--repo", repo, "--dir", str(pkg)],
-        check=True,
-    )
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(
+            ["gh", "release", "download", app["release"], "--repo", repo,
+             "--pattern", "pkg.tar.gz", "--dir", tmp],
+            check=True,
+        )
+        with tarfile.open(Path(tmp) / "pkg.tar.gz") as archive:
+            archive.extractall(pkg, filter="data")
     print(f"{app['slug']}: {app['release']}")

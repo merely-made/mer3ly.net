@@ -4,7 +4,7 @@
 #
 #   scripts/publish-app.sh <slug> <pkg-dir> <source-checkout>
 #
-# <pkg-dir> holds wasm-bindgen's output (the .js and _bg.wasm). The tag names
+# <pkg-dir> holds wasm-bindgen's output (the .js, _bg.wasm and snippets/). The tag names
 # the slug, the date and the source commit, so every deployed build traces to
 # the commit it came from. The deploy runs on the next push of apps.toml.
 set -euo pipefail
@@ -23,7 +23,12 @@ if [ -n "$dirty" ]; then
 fi
 tag="$slug-$(date -u +%Y%m%d)-${commit:0:9}"
 
-gh release create "$tag" "$pkg"/* \
+# One archive, because wasm-bindgen's output has nested snippet directories
+# and release assets are flat.
+archive=$(mktemp -d)/pkg.tar.gz
+tar -czf "$archive" -C "$pkg" .
+
+gh release create "$tag" "$archive" \
   --repo "$repo" \
   --title "$slug at ${commit:0:9}" \
   --notes "Browser build of $slug from $(git -C "$source" remote get-url origin) at $commit."
