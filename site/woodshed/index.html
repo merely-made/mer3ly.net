@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woodshed · mer3ly.net</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="app">
+<header class="bar">
+  <a class="mark" href="/">mer3ly.net</a>
+  <span class="name">Woodshed</span>
+  <span class="note" id="status">Loading…</span>
+  <a class="source" href="https://github.com/merely-made/woodshed">Source</a>
+</header>
+<main>
+  <canvas id="woodshed" aria-label="Woodshed"></canvas>
+  <section class="fallback" id="fallback">
+    <h1>Woodshed</h1>
+    <p>A practice toolkit for guitar and other fretted instruments: theory
+    catalogs staged into an ordered practice set, rehearsal and a looper that
+    play through that set, a fretboard, tuner, metronome and MIDI clock. It
+    works with any string count and tuning.</p>
+    <p>This page runs the same Rust code as the desktop app, compiled to
+    WebAssembly and drawn with WebGPU. It needs a browser with WebGPU and
+    JavaScript enabled.</p>
+    <p>In the browser, Woodshed does not yet play sound, talk to MIDI devices
+    or save your session; each visit starts fresh. The desktop build does all
+    three.</p>
+    <p><a href="https://github.com/merely-made/woodshed">Source and desktop
+    builds</a> · <a href="https://merelyllc.com/projects/woodshed/">About
+    Woodshed</a></p>
+  </section>
+</main>
+<script type="module">
+const status = document.getElementById("status");
+const fallback = document.getElementById("fallback");
+const canvas = document.getElementById("woodshed");
+function fail(message) {
+  status.textContent = message;
+  canvas.hidden = true;
+  fallback.hidden = false;
+}
+if (!("gpu" in navigator)) {
+  fail("This browser has no WebGPU.");
+} else {
+  fallback.hidden = true;
+  try {
+    const app = await import("./pkg/woodshed_web.js");
+    await app.default();
+    await app.start("woodshed");
+    status.textContent = "No sound, MIDI or saving in the browser yet.";
+  } catch (error) {
+    console.error(error);
+    fail("Woodshed could not start: " + error);
+  }
+}
+</script>
+</body>
+</html>

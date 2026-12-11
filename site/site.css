@@ -1,0 +1,70 @@
+:root {
+  --parchment: #f0ebdd;
+  --ink: #3b382f;
+  --muted: #6b675c;
+  --line: #d8d1c1;
+  --oxblood: #6e1712;
+  --shell: #251f2d;
+  --font-prose: "Newsreader", Georgia, serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-prose);
+  font-size: 17px;
+}
+
+a { color: var(--oxblood); }
+
+.page {
+  width: min(100% - 48px, 720px);
+  margin: 64px auto;
+  line-height: 1.5;
+}
+
+.apps { padding-left: 1.2em; }
+
+body.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bar {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 8px 16px;
+  background: var(--shell);
+  color: var(--parchment);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.bar a { color: var(--parchment); }
+.bar .name { font-weight: bold; }
+.bar .note { color: #b9b2a3; flex: 1; }
+
+body.app main {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+#woodshed {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fallback {
+  width: min(100% - 48px, 720px);
+  margin: 48px auto;
+  line-height: 1.5;
+}

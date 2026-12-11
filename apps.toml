@@ -1,0 +1,11 @@
+# The applications mer3ly.net serves. Each one is built in its own repository
+# from the same code as its native release, then attached to a release of this
+# repository by scripts/publish-app.sh. The deploy downloads exactly the tag
+# named here into site/<slug>/pkg/, so a rollback is changing one line.
+
+[[app]]
+slug = "woodshed"
+title = "Woodshed"
+source = "https://github.com/merely-made/woodshed"
+# Set by scripts/publish-app.sh; empty until the first publish.
+release = ""
