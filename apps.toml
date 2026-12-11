@@ -8,4 +8,4 @@ slug = "woodshed"
 title = "Woodshed"
 source = "https://github.com/merely-made/woodshed"
 # Set by scripts/publish-app.sh; empty until the first publish.
-release = ""
+release = "woodshed-20261211-f726710cb"
