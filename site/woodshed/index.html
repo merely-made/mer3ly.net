@@ -25,9 +25,9 @@
     <p>This page runs the same Rust code as the desktop app, compiled to
     WebAssembly and drawn with WebGPU. It needs a browser with WebGPU and
     JavaScript enabled.</p>
-    <p>In the browser, Woodshed does not yet play sound, talk to MIDI devices
-    or save your session; each visit starts fresh. The desktop build does all
-    three.</p>
+    <p>In the browser, Woodshed does not yet use your microphone, talk to MIDI
+    devices or save your session; each visit starts fresh. The desktop build
+    does all three.</p>
     <p><a href="https://github.com/merely-made/woodshed">Source and desktop
     builds</a> · <a href="https://merelyllc.com/projects/woodshed/">About
     Woodshed</a></p>
@@ -50,7 +50,7 @@ if (!("gpu" in navigator)) {
     const app = await import("./pkg/woodshed_web.js");
     await app.default();
     await app.start("woodshed");
-    status.textContent = "No sound, MIDI or saving in the browser yet.";
+    status.textContent = "No microphone, MIDI or saving in the browser yet.";
   } catch (error) {
     console.error(error);
     fail("Woodshed could not start: " + error);
